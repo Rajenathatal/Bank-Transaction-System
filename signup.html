@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Poppins, sans-serif;
+
+        /* 🔥 Full-screen rupee background just like login page */
+        background: 
+            linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+            url("rupee-symbol.jpg") no-repeat center center/cover;
+
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .signup-box {
+        width: 380px;
+        padding: 40px;
+        border-radius: 18px;
+
+        /* 💎 Glass effect */
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 5px 25px rgba(0,0,0,0.35);
+        text-align: center;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .signup-box h2 {
+        color: white;
+        font-size: 28px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    input {
+        width: 90%;
+        padding: 14px;
+        border-radius: 10px;
+        border: none;
+        margin: 12px 0;
+        background: rgba(255,255,255,0.85);
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        background: #fff;
+        box-shadow: 0 0 10px #42a5f5;
+    }
+
+    .btn {
+        width: 95%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #004d40;
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #00695c;
+        transform: scale(1.03);
+    }
+
+    .login-btn {
+        background: #0d47a1;
+        margin-top: 15px;
+    }
+
+    .login-btn:hover {
+        background: #1565c0;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="username" placeholder="Choose Username" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="password" id="password" placeholder="Create Password" required>
+    <input type="password" id="confirm" placeholder="Confirm Password" required>
+
+    <button class="btn" onclick="signup()">Sign Up</button>
+
+    <button class="btn login-btn" onclick="goToLogin()">Back to Login</button>
+</div>
+
+<script>
+async function signup() {
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirm = document.getElementById("confirm").value.trim();
+
+    if (!username || !email || !password || !confirm) {
+        alert("All fields are required.");
+        return;
+    }
+
+    if (password !== confirm) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    const res = await fetch("signup.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `username=${username}&email=${email}&password=${password}`
+    });
+
+    const result = await res.text();
+
+    if (result.trim() === "success") {
+        alert("Account created successfully!");
+        window.location.href = "login.html";
+    } else {
+        alert(result);
+    }
+}
+
+function goToLogin() {
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

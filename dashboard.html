@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBTS
+    Indian Bank Transaction System</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.background-section {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('rupee-symbol.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+.content-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+    width: 100%;
+}
+</style>
+</head>
+<body>
+
+<div class="background-section">
+    <div class="content-container">
+        <h2>IBTS
+            Indian Bank Transaction System</h2>
+
+        <form id="transactionForm">
+            <input type="text" id="name" placeholder="Enter Full Name" required>
+            <input type="text" id="card_number" placeholder="Card Number" required maxlength="16">
+            <input type="text" id="cvv" placeholder="CVV" required maxlength="4">
+            <input type="number" id="amount" placeholder="Enter Amount" required>
+            <select id="type" required>
+                <option value="">Select Type</option>
+                <option value="Deposit">Deposit</option>
+                <option value="Withdrawal">Withdrawal</option>
+            </select>
+            <input type="date" id="date" required>
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <div class="buttons">
+            <button id="loadBtn">Load Transactions</button>
+            <button id="sortAmountBtn">Sort by Amount</button>
+            <button id="sortDateBtn">Sort by Date</button>
+            <button id="sortNameBtn">Sort by Name (A–Z)</button>
+        </div>
+
+        <table id="transactionTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Address</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="Frontend.js"></script>
+</body>
+</html>

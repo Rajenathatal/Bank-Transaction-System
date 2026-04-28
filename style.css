@@ -1,0 +1,210 @@
+
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Body Styling ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #d0e8f2, #f2f8e8);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* ===== Header ===== */
+h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #0d47a1;
+  margin-bottom: 30px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  animation: fadeInDown 0.8s ease-in-out;
+}
+
+/* ===== Form ===== */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  transition: transform 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-3px);
+}
+
+input, select {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  min-width: 180px;
+}
+
+input:focus, select:focus {
+  border-color: #42a5f5;
+  box-shadow: 0 0 10px rgba(66, 165, 245, 0.5);
+  outline: none;
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+#transactionForm button {
+  background: linear-gradient(90deg, #42a5f5, #1e88e5);
+  color: white;
+}
+
+#transactionForm button:hover {
+  background: linear-gradient(90deg, #1e88e5, #1565c0);
+}
+
+#loadBtn {
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  color: white;
+}
+
+#loadBtn:hover {
+  background: linear-gradient(90deg, #43a047, #2e7d32);
+}
+
+#sortBtn {
+  background: linear-gradient(90deg, #ffca28, #fdd835);
+  color: #333;
+}
+
+#sortBtn:hover {
+  background: linear-gradient(90deg, #fdd835, #fbc02d);
+}
+
+/* ===== Table Styling ===== */
+table {
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-collapse: collapse;
+  animation: fadeInUp 1s ease-in-out;
+  table-layout: auto;
+}
+
+th, td {
+  padding: 14px 12px;
+}
+
+th {
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
+  color: white;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+  min-width: 120px;
+}
+
+td {
+  min-width: 100px;
+  word-wrap: break-word;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* ===== Table Row Hover Animation ===== */
+tbody tr {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #e3f2fd;
+  transform: scale(1.01);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  input, select, button {
+    width: 90%;
+  }
+
+  table {
+    font-size: 13px;
+  }
+}
+
+/* ===== Background Image Section ===== */
+.background-section {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('rupee-symbol.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+.content-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+    width: 100%;
+}

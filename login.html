@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Poppins, sans-serif;
+
+        /* 🔥 Full-screen rupee background */
+        background: 
+            linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+            url("rupee-symbol.jpg") no-repeat center center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .login-box {
+        width: 360px;
+        padding: 40px;
+        border-radius: 18px;
+
+        /* 💎 Glassmorphism */
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+        text-align: center;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .login-box h2 {
+        color: white;
+        font-size: 28px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    input {
+        width: 90%;
+        padding: 14px;
+        margin: 12px 0;
+        border-radius: 10px;
+        border: none;
+
+        /* glowing input */
+        background: rgba(255,255,255,0.85);
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        box-shadow: 0 0 10px #42a5f5;
+        background: #ffffff;
+    }
+
+    .btn {
+        width: 95%;
+        padding: 14px;
+        border: none;
+        margin-top: 12px;
+        border-radius: 10px;
+        background: #0d47a1;
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #1565c0;
+        transform: scale(1.03);
+    }
+
+    .signup-btn {
+        background: #004d40;
+    }
+
+    .signup-btn:hover {
+        background: #00695c;
+    }
+
+    .forgot-btn {
+        margin-top: 14px;
+        background: transparent;
+        border: none;
+        color: #bbdefb;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+        transition: 0.3s;
+    }
+
+    .forgot-btn:hover {
+        color: white;
+    }
+
+    /* Smooth fade-in animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button class="btn" onclick="login()">Login</button>
+    <button class="btn signup-btn" onclick="goToSignup()">Create Account</button>
+    <button class="forgot-btn" onclick="forgotPassword()">Forgot Password?</button>
+</div>
+
+<script>
+async function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("login.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `username=${username}&password=${password}`
+    });
+
+    const result = await response.text();
+
+    if (result.trim() === "success") {
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Invalid username or password");
+    }
+}
+
+function goToSignup() {
+    window.location.href = "signup.html";
+}
+
+function forgotPassword() {
+    const email = prompt("Enter your email or username to reset your password:");
+    if (!email) return;
+
+    alert("If this account exists, a password reset link will be sent.");
+}
+</script>
+
+</body>
+</html>
